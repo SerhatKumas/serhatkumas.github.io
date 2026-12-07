@@ -1,3 +1,13 @@
+export const profile = {
+  name: 'Serhat Kumas',
+  alternateName: 'Serhat Kumaş',
+  role: 'Solutions Architect and AI Engineer',
+  location: 'Passau, Germany',
+  description:
+    'Serhat Kumas is a solutions architect and AI engineer based in Passau, Germany. He builds multi-agent AI systems, cloud platforms and backend services.',
+  linkedIn: 'https://www.linkedin.com/in/serhatkumas/',
+} as const;
+
 export const ABOUT_TEXT =
   "I'm an AI-focused Solutions Architect and Software Engineer, currently doing my Master's in Computer Science in Passau. I design intelligent, scalable systems, from multi-agent AI architectures to cloud platforms and robust backends, and I love bridging machine learning with solid engineering. Outside work, I founded Google Developer Groups on Campus (GDGoC) Passau. Let's build something incredible together!";
 

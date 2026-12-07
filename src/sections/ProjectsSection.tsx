@@ -101,7 +101,7 @@ export default function ProjectsSection() {
 
       <GitHubCta />
       <div className="mt-10 flex justify-center">
-        <MoreLink to="/projects" label="Project details" />
+        <MoreLink to="/projects/" label="Project details" />
       </div>
     </section>
   );

@@ -1,39 +1,84 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useMotionPreference } from '../hooks/useMotionPreference';
+import { pages } from '../seo';
 import FadeIn from './FadeIn';
 
-export const NAV_LINKS = [
-  { label: 'About', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Experience', to: '/experience' },
-  { label: 'Ventures', to: '/ventures' },
-];
+const NAV_LINKS = pages.slice(1).map(({ name, path }) => ({ label: name, to: path }));
+const MOBILE_LINKS = [{ label: 'Home', to: '/' }, ...NAV_LINKS];
+const DESKTOP = '(min-width: 768px)';
 
 const linkBase =
   '-my-3 py-3 text-sm font-medium uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-200 hover:opacity-70 md:text-base lg:text-[clamp(1.15rem,1.1vw,2.6rem)]';
+const mobileLinkBase =
+  'hero-heading block rounded-sm py-1 font-black uppercase leading-none tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
+const mobileLinkSize = { fontSize: 'clamp(2.2rem, 11vw, 4rem)' };
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const menuId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const firstRef = useRef<HTMLButtonElement>(null);
+  const lastRef = useRef<HTMLAnchorElement>(null);
+  const desktopRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useMotionPreference();
 
-  // Close the mobile menu after navigating (including #contact on the same page).
   useEffect(() => setOpen(false), [location]);
 
   useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
+    const dialog = dialogRef.current;
+    if (!open || !dialog) return;
+
+    const desktop = window.matchMedia(DESKTOP);
+    if (desktop.matches) {
+      setOpen(false);
+      return;
+    }
+
+    const scrollStyle = document.body.style.overflow;
+    const trigger = triggerRef.current;
+    const desktopNav = desktopRef.current;
+    const closeAtDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+
+    dialog.showModal();
+    firstRef.current?.focus({ preventScroll: true });
     document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
+    desktop.addEventListener('change', closeAtDesktop);
+
     return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener('keydown', onKey);
+      dialog.close();
+      document.body.style.overflow = scrollStyle;
+      desktop.removeEventListener('change', closeAtDesktop);
+
+      if (desktop.matches) {
+        const link = desktopNav?.querySelector<HTMLAnchorElement>('a[aria-current="page"]')
+          ?? desktopNav?.querySelector<HTMLAnchorElement>('a');
+        link?.focus({ preventScroll: true });
+      } else if (trigger?.isConnected) {
+        trigger.focus({ preventScroll: true });
+      }
     };
   }, [open]);
+
+  const loopFocus = (event: KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key !== 'Tab') return;
+
+    const first = firstRef.current;
+    const last = lastRef.current;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  };
 
   return (
     <FadeIn
@@ -44,7 +89,7 @@ export default function Navbar() {
       aria-label="Main"
       className="relative z-30 flex items-center justify-end px-6 pt-6 md:px-10 md:pt-8"
     >
-      <div className="hidden w-full items-center justify-between md:flex">
+      <div ref={desktopRef} className="hidden w-full items-center justify-between md:flex">
         {NAV_LINKS.map((link) => (
           <NavLink
             key={link.to}
@@ -60,67 +105,76 @@ export default function Navbar() {
       </div>
 
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-controls={menuId}
         aria-expanded={open}
-        className="-m-2 rounded-full p-3 text-[#D7E2EA] md:hidden"
+        className="-m-2 rounded-full p-3 text-[#D7E2EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:hidden"
       >
-        <Menu size={26} />
+        <Menu size={26} aria-hidden="true" />
       </button>
 
-      {createPortal(
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="fixed inset-0 z-[100] flex flex-col overflow-y-auto bg-[#0C0C0C] px-6 pb-10 pt-6"
+      <dialog
+        ref={dialogRef}
+        id={menuId}
+        aria-label="Menu"
+        aria-modal="true"
+        onCancel={(event) => {
+          event.preventDefault();
+          setOpen(false);
+        }}
+        onKeyDown={loopFocus}
+        className="fixed inset-0 m-0 hidden h-full max-h-none w-full max-w-none flex-col overflow-y-auto bg-[#0C0C0C] px-6 pb-10 pt-6 text-[#D7E2EA] open:flex"
+      >
+        <div className="flex items-center justify-end">
+          <button
+            ref={firstRef}
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="-m-2 rounded-full p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <X size={28} aria-hidden="true" />
+          </button>
+        </div>
+        <ul className="mt-12 flex flex-col gap-2">
+          {MOBILE_LINKS.map((link, i) => (
+            <motion.li
+              key={link.to}
+              initial={false}
+              animate={{ opacity: open || reduceMotion ? 1 : 0, y: open || reduceMotion ? 0 : 20 }}
+              transition={{ delay: open && !reduceMotion ? 0.05 * i : 0 }}
             >
-              <div className="flex items-center justify-end">
-                <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="-m-2 rounded-full p-3 text-[#D7E2EA]">
-                  <X size={28} />
-                </button>
-              </div>
-              <ul className="mt-12 flex flex-col gap-2">
-                {[{ label: 'Home', to: '/' }, ...NAV_LINKS].map((link, i) => (
-                  <motion.li key={link.to} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i }}>
-                    <NavLink
-                      to={link.to}
-                      end
-                      className={({ isActive }) =>
-                        `hero-heading block py-1 font-black uppercase leading-none tracking-tight ${isActive ? '' : 'opacity-60'}`
-                      }
-                      style={{ fontSize: 'clamp(2.2rem, 11vw, 4rem)' }}
-                    >
-                      {link.label}
-                    </NavLink>
-                  </motion.li>
-                ))}
-                <motion.li initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * (NAV_LINKS.length + 1) }}>
-                  <a
-                    href="#contact"
-                    onClick={() => setOpen(false)}
-                    className="hero-heading block py-1 font-black uppercase leading-none tracking-tight opacity-60"
-                    style={{ fontSize: 'clamp(2.2rem, 11vw, 4rem)' }}
-                  >
-                    Contact
-                  </a>
-                </motion.li>
-              </ul>
-              <p className="mt-auto pt-10 text-xs font-light uppercase tracking-widest text-[#D7E2EA] opacity-60">
-                serhatkumas@outlook.com
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>,
-        document.body,
-      )}
+              <NavLink
+                to={link.to}
+                end
+                onClick={() => setOpen(false)}
+                className={({ isActive }) => `${mobileLinkBase} ${isActive ? '' : 'opacity-60'}`}
+                style={mobileLinkSize}
+              >
+                {link.label}
+              </NavLink>
+            </motion.li>
+          ))}
+          <li>
+            <Link
+              ref={lastRef}
+              to="#contact"
+              onClick={() => setOpen(false)}
+              className={`${mobileLinkBase} opacity-60`}
+              style={mobileLinkSize}
+            >
+              Contact
+            </Link>
+          </li>
+        </ul>
+        <p className="mt-auto pt-10 text-xs font-light uppercase tracking-widest opacity-60">
+          serhatkumas@outlook.com
+        </p>
+      </dialog>
     </FadeIn>
   );
 }

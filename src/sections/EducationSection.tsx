@@ -1,8 +1,9 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Download, GraduationCap } from 'lucide-react';
 import ContactButton from '../components/ContactButton';
 import FadeIn from '../components/FadeIn';
 import { BRAND_GRADIENT } from '../constants';
+import { useMotionPreference } from '../hooks/useMotionPreference';
 
 const education = [
   { school: 'Universität Passau', degree: 'M.Sc. in Computer Science', years: '2025 - Current', current: true },
@@ -19,7 +20,7 @@ const languages = [
 const subHeadingStyle = { fontSize: 'clamp(1.6rem, 3vw, 2.6rem)' };
 
 export default function EducationSection() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
 
   return (
     <section

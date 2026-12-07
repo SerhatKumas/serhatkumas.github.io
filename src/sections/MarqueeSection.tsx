@@ -1,4 +1,3 @@
-import { useReducedMotion } from 'framer-motion';
 import {
   ArrowLeftRight, Atom, Bot, Boxes, Braces, Cloud, Code2, Coffee, Container, Database, FlaskConical,
   Gamepad2, Hash, Leaf, Link, MessagesSquare, Network, Server, ShieldCheck, Sparkles, Video, Webhook,
@@ -6,6 +5,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND_GRADIENT } from '../constants';
+import { useMotionPreference } from '../hooks/useMotionPreference';
 
 type Tech = { label: string; icon: LucideIcon };
 
@@ -82,7 +82,7 @@ function TechRow({ items, transform }: { items: Tech[]; transform: string }) {
 export default function MarqueeSection() {
   const ref = useRef<HTMLElement>(null);
   const [offset, setOffset] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
 
   useEffect(() => {
     if (reduceMotion) {

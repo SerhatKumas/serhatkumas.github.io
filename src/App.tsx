@@ -1,4 +1,6 @@
-import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
+import type { ComponentType } from 'react';
+import { Outlet, Route, Routes } from 'react-router-dom';
+import PageMetadata from './components/PageMetadata';
 import ScrollManager from './components/ScrollManager';
 import AboutPage from './pages/AboutPage';
 import ExperiencePage from './pages/ExperiencePage';
@@ -7,9 +9,18 @@ import NotFoundPage from './pages/NotFoundPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ServicesPage from './pages/ServicesPage';
 import VenturesPage from './pages/VenturesPage';
+import { pages, type Page } from './seo';
 import ContactSection from './sections/ContactSection';
 
-/** Every page ends with the contact section and footer. */
+const pageComponents: Record<Page['path'], ComponentType> = {
+  '/': HomePage,
+  '/about/': AboutPage,
+  '/experience/': ExperiencePage,
+  '/projects/': ProjectsPage,
+  '/services/': ServicesPage,
+  '/ventures/': VenturesPage,
+};
+
 function Layout() {
   return (
     <main id="top" className="bg-[#0C0C0C]" style={{ overflowX: 'clip' }}>
@@ -21,19 +32,15 @@ function Layout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <>
+      <PageMetadata />
       <ScrollManager />
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="services" element={<ServicesPage />} />
-          <Route path="projects" element={<ProjectsPage />} />
-          <Route path="experience" element={<ExperiencePage />} />
-          <Route path="ventures" element={<VenturesPage />} />
+          {pages.map(({ path }) => <Route key={path} path={path} Component={pageComponents[path]} />)}
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }

@@ -4,23 +4,21 @@ import PageHeader from '../components/PageHeader';
 import Sheet from '../components/Sheet';
 import VentureCard from '../components/VentureCard';
 import { ventures } from '../data/ventures';
-import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function VenturesPage() {
-  usePageTitle('Ventures');
   return (
     <>
       <PageHeader
         eyebrow="Ventures"
         title="Ventures"
-        intro="My entrepreneurships and start-ups: products and businesses I've founded, built and run."
+        intro="I work with Gray Angle on NFC business solutions and with CodeWaft on websites and workflow automation."
       />
 
       <Sheet z="z-10">
-        <ul className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
           {ventures.map((venture, i) => (
-            <FadeIn as="li" key={venture.name} delay={(i % 3) * 0.1}>
-              <VentureCard venture={venture} />
+            <FadeIn as="li" key={venture.id} delay={i * 0.1}>
+              <VentureCard venture={venture} heading="h2" />
             </FadeIn>
           ))}
         </ul>

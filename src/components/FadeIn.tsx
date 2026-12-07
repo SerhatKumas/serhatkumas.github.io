@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import type { ComponentType, CSSProperties, ElementType, ReactNode } from 'react';
+import { useMotionPreference } from '../hooks/useMotionPreference';
 
 type FadeInProps = {
   children?: ReactNode;
@@ -37,11 +38,12 @@ export default function FadeIn({
   immediate = false,
   ...rest
 }: FadeInProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
   const MotionComponent = getMotionComponent(as);
 
   return (
     <MotionComponent
+      data-fade-in=""
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x, y }}
       {...(immediate
         ? { animate: { opacity: 1, x: 0, y: 0 } }

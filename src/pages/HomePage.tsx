@@ -1,4 +1,3 @@
-import { usePageTitle } from '../hooks/usePageTitle';
 import AboutSection from '../sections/AboutSection';
 import EducationSection from '../sections/EducationSection';
 import ExperienceSection from '../sections/ExperienceSection';
@@ -9,7 +8,6 @@ import ServicesSection from '../sections/ServicesSection';
 import VenturesSection from '../sections/VenturesSection';
 
 export default function HomePage() {
-  usePageTitle();
   return (
     <>
       <HeroSection />

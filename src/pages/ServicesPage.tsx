@@ -5,7 +5,6 @@ import PageHeader from '../components/PageHeader';
 import Sheet from '../components/Sheet';
 import ServiceCard from '../components/ServiceCard';
 import { droneUseCases, serviceGroups, type ServiceGroup } from '../data/services';
-import { usePageTitle } from '../hooks/usePageTitle';
 
 const headingStyle = { fontSize: 'clamp(2rem, 5vw, 4rem)' };
 const DRONE_MAIL = 'mailto:serhatkumas@outlook.com?subject=Drone%20video%20inquiry';
@@ -56,7 +55,6 @@ function ServiceGrid({ group, tone }: { group: ServiceGroup; tone: 'light' | 'da
 }
 
 export default function ServicesPage() {
-  usePageTitle('Services');
   return (
     <>
       <PageHeader

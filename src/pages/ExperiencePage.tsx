@@ -4,11 +4,9 @@ import ProjectImage from '../components/ProjectImage';
 import Sheet from '../components/Sheet';
 import { BRAND_GRADIENT } from '../constants';
 import { experience } from '../data/experience';
-import { usePageTitle } from '../hooks/usePageTitle';
 import EducationSection from '../sections/EducationSection';
 
 export default function ExperiencePage() {
-  usePageTitle('Experience');
   return (
     <>
       <PageHeader

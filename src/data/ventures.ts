@@ -1,60 +1,35 @@
-import { Lightbulb, Rocket, Sparkles, type LucideIcon } from 'lucide-react';
-
-export type VentureStatus = 'Active' | 'In development' | 'Exited' | 'Paused';
+import { Code2, Nfc, type LucideIcon } from 'lucide-react';
 
 export type Venture = {
+  id: string;
   name: string;
   tagline: string;
   description: string;
-  role: string;
-  year: string;
-  status: VentureStatus;
+  role?: string;
   tags: string[];
   icon: LucideIcon;
   link?: string;
-  /** Optional cover image in /public/ventures. */
-  image?: { src: string; alt: string };
-  /** Template entry: rendered as a "coming soon" card until real details are filled in. */
-  placeholder?: boolean;
 };
 
-/*
- * TEMPLATE: replace these entries with your real ventures.
- * For each one: set name, tagline, description, role, year, status, tags and link,
- * optionally add a cover image (put it in public/ventures/), and remove `placeholder: true`.
- */
 export const ventures: Venture[] = [
   {
-    name: 'Venture One',
-    tagline: 'One-line pitch of what it does',
-    description: 'Two or three sentences on the problem, the product and the traction so far.',
-    role: 'Founder',
-    year: '20XX',
-    status: 'Active',
-    tags: ['Tag', 'Tag'],
-    icon: Rocket,
-    placeholder: true,
+    id: 'gray-angle',
+    name: 'Gray Angle LLC',
+    tagline: 'Tap-to-open NFC solutions for businesses',
+    description:
+      'Gray Angle connects physical locations to useful digital experiences. A tap on a small NFC tag can open a customer review page, a guest guide or an employee clock-in page on a compatible phone. The team also builds the websites and pages behind those touchpoints and offers branding, digital marketing and ongoing system management.',
+    tags: ['NFC touchpoints', 'Customer reviews', 'Digital guides', 'Employee attendance'],
+    icon: Nfc,
   },
   {
-    name: 'Venture Two',
-    tagline: 'One-line pitch of what it does',
-    description: 'Two or three sentences on the problem, the product and the traction so far.',
-    role: 'Co-founder',
-    year: '20XX',
-    status: 'In development',
-    tags: ['Tag', 'Tag'],
-    icon: Lightbulb,
-    placeholder: true,
-  },
-  {
-    name: 'Venture Three',
-    tagline: 'One-line pitch of what it does',
-    description: 'Two or three sentences on the problem, the product and the traction so far.',
-    role: 'Founder',
-    year: '20XX',
-    status: 'Active',
-    tags: ['Tag', 'Tag'],
-    icon: Sparkles,
-    placeholder: true,
+    id: 'codewaft',
+    name: 'CodeWaft',
+    tagline: 'End-to-end website development and business automation',
+    description:
+      'CodeWaft designs, develops and launches websites, then connects them to the tools a business already uses. The team builds custom n8n workflows and API integrations for tasks such as collecting leads, syncing data between apps and automating follow-ups or reporting.',
+    role: 'Software Developer',
+    tags: ['Website development', 'Workflow automation', 'n8n', 'API integrations'],
+    icon: Code2,
+    link: 'https://codewaft.com/',
   },
 ];

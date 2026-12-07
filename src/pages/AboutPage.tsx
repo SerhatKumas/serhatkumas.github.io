@@ -3,17 +3,15 @@ import FadeIn from '../components/FadeIn';
 import PageHeader from '../components/PageHeader';
 import Sheet from '../components/Sheet';
 import { BRAND_GRADIENT, PURPLE_GLOW } from '../constants';
-import { bio, skills, stats } from '../data/profile';
-import { usePageTitle } from '../hooks/usePageTitle';
+import { bio, profile, skills, stats } from '../data/profile';
 import EducationSection from '../sections/EducationSection';
 
 const headingStyle = { fontSize: 'clamp(2rem, 5vw, 4rem)' };
 
 export default function AboutPage() {
-  usePageTitle('About');
   return (
     <>
-      <PageHeader eyebrow="About" title="About me" intro="Solutions Architect, AI engineer and community founder, based in Passau, Germany.">
+      <PageHeader eyebrow="About" title="About me" intro={profile.description}>
         <FadeIn immediate delay={0.45} y={20}>
           <dl className="mt-14 flex flex-wrap justify-center gap-8 sm:gap-14">
             {stats.map((stat) => (

@@ -107,7 +107,7 @@ export default function ExperienceSection() {
         ))}
       </div>
       <div className="mt-6 flex justify-center">
-        <MoreLink to="/experience" label="Full experience" tone="light" />
+        <MoreLink to="/experience/" label="Full experience" tone="light" />
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import FadeIn from '../components/FadeIn';
 import Magnet from '../components/Magnet';
 import Navbar from '../components/Navbar';
 import { PURPLE_GLOW } from '../constants';
-
+import { profile } from '../data/profile';
 
 export default function HeroSection() {
   return (
@@ -14,7 +14,7 @@ export default function HeroSection() {
       <div className="overflow-hidden">
         <FadeIn immediate delay={0.15} y={40}>
           <h1 className="hero-heading mt-6 w-full whitespace-nowrap text-center text-[12vw] font-black uppercase leading-none tracking-tight sm:mt-4 sm:text-[12.8vw] md:mt-4 md:text-[13.7vw] lg:mt-[max(2rem,2vw)] lg:text-[15vw]">
-            Hi, i&apos;m serhat
+            {profile.name}
           </h1>
         </FadeIn>
       </div>
@@ -56,11 +56,11 @@ export default function HeroSection() {
             className="max-w-[160px] font-light uppercase leading-snug tracking-wide text-[#D7E2EA] sm:max-w-[220px] md:max-w-[260px] min-[1920px]:max-w-[18vw]"
             style={{ fontSize: 'clamp(0.75rem, 1.4vw, 2.4rem)' }}
           >
-            a solutions architect crafting intelligent, scalable ai systems
+            {profile.role}
           </p>
           <p className="mt-2 flex items-center gap-1 text-xs uppercase tracking-wide text-[#D7E2EA] opacity-60 sm:text-sm min-[1920px]:text-[0.9vw]">
             <MapPin size={14} aria-hidden="true" />
-            Passau, DE
+            {profile.location}
           </p>
         </FadeIn>
         <FadeIn immediate delay={0.5} y={20}>

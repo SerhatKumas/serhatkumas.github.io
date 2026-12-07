@@ -6,16 +6,14 @@ import PageHeader from '../components/PageHeader';
 import ProjectImage from '../components/ProjectImage';
 import Sheet from '../components/Sheet';
 import { projects } from '../data/projects';
-import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function ProjectsPage() {
-  usePageTitle('Projects');
   return (
     <>
       <PageHeader
         eyebrow="Projects"
         title="Projects"
-        intro="Open-source work from my GitHub: AI engineering, conversational AI and interactive 3D on the web. My client work is internal; you'll find it under Experience."
+        intro="Open-source projects in AI engineering, conversational AI and data APIs. For my work on enterprise platforms and multi-agent systems, see Experience."
       />
 
       <Sheet z="z-10">

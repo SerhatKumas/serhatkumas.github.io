@@ -1,10 +1,27 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import App from './App';
+import { findPage } from './seo';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
+const { pathname, search, hash } = window.location;
+const canonicalPath = findPage(pathname)?.path;
+if (canonicalPath && canonicalPath !== pathname) {
+  window.history.replaceState(window.history.state, '', canonicalPath + search + hash);
+}
+
+const root = document.getElementById('root')!;
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
 );
+
+if (root.dataset.prerenderedPath === (canonicalPath ?? '404')) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

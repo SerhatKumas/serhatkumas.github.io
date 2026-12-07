@@ -88,7 +88,7 @@ export default function AboutSection() {
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <ContactButton />
-          <MoreLink to="/about" label="More about me" />
+          <MoreLink to="/about/" label="More about me" />
         </div>
       </div>
     </section>

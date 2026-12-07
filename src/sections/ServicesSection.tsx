@@ -87,7 +87,7 @@ export default function ServicesSection() {
       </div>
 
       <div className="mt-10 flex justify-center">
-        <MoreLink to={`/services#${group.id}`} label={`All ${group.shortName} services`} tone="light" />
+        <MoreLink to={`/services/#${group.id}`} label={`All ${group.shortName} services`} tone="light" />
       </div>
     </section>
   );

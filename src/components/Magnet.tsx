@@ -1,5 +1,5 @@
-import { useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useMotionPreference } from '../hooks/useMotionPreference';
 
 type MagnetProps = {
   children: ReactNode;
@@ -23,7 +23,7 @@ export default function Magnet({
   const ref = useRef<HTMLDivElement>(null);
   const [isActive, setIsActive] = useState(false);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
 
   useEffect(() => {
     if (reduceMotion || window.matchMedia('(hover: none)').matches) return;

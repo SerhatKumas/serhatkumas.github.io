@@ -14,18 +14,18 @@ export default function VenturesSection() {
           Ventures
         </h2>
         <p className="mx-auto mb-16 mt-6 max-w-xl text-center font-light opacity-60 sm:mb-20 md:mb-24" style={{ fontSize: 'clamp(1rem, 1.6vw, 1.25rem)' }}>
-          My entrepreneurships and start-ups: things I&apos;ve founded, built and run.
+          I work with Gray Angle on NFC business solutions and with CodeWaft on websites and workflow automation.
         </p>
       </FadeIn>
-      <ul className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
         {ventures.map((venture, i) => (
-          <FadeIn as="li" key={venture.name} delay={i * 0.1}>
+          <FadeIn as="li" key={venture.id} delay={i * 0.1}>
             <VentureCard venture={venture} />
           </FadeIn>
         ))}
       </ul>
       <div className="mt-14 flex justify-center">
-        <MoreLink to="/ventures" label="All ventures" tone="light" />
+        <MoreLink to="/ventures/" label="All ventures" tone="light" />
       </div>
     </section>
   );

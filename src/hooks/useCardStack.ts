@@ -1,4 +1,6 @@
-import { useLayoutEffect, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, type RefObject } from 'react';
+
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const STEP = 28; // px each card sits below the previous one
 const BOTTOM_GAP = 16;
@@ -11,7 +13,7 @@ const BOTTOM_GAP = 16;
  * Cards are marked with `data-stack-card`; their parent is the sticky wrapper.
  */
 export function useCardStack(containerRef: RefObject<HTMLElement>) {
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 

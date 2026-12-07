@@ -1,5 +1,6 @@
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useRef, type CSSProperties } from 'react';
+import { useMotionPreference } from '../hooks/useMotionPreference';
 
 type AnimatedTextProps = {
   text: string;
@@ -17,19 +18,12 @@ function Char({
   range: [number, number];
 }) {
   const opacity = useTransform(progress, range, [0.2, 1]);
-  return (
-    <span className="relative">
-      <span className="invisible">{char}</span>
-      <motion.span className="absolute left-0 top-0" style={{ opacity }}>
-        {char}
-      </motion.span>
-    </span>
-  );
+  return <motion.span data-animated-copy="" style={{ opacity }}>{char}</motion.span>;
 }
 
 export default function AnimatedText({ text, className, style }: AnimatedTextProps) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.2'] });
 
   if (reduceMotion) {
@@ -45,7 +39,8 @@ export default function AnimatedText({ text, className, style }: AnimatedTextPro
   let charIndex = 0;
 
   return (
-    <p ref={ref} className={className} style={style} aria-label={text}>
+    <p ref={ref} className={className} style={style}>
+      <span className="sr-only">{text}</span>
       {words.map((word, wi) => {
         const wordStart = charIndex;
         charIndex += word.length + 1; // +1 for the trailing space

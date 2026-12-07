@@ -35,7 +35,7 @@ Background, education, metrics (5+ years building software, 3 academic degrees, 
 ---
 
 ### 3. Projects
-Curated open-source projects featuring conversational AI, multi-agent orchestrations, data APIs, and interactive 3D web applications directly connected to GitHub stats.
+Curated open-source projects in AI engineering, conversational AI and data APIs, with links to their GitHub repositories.
 
 ![Projects Page](screenshots/projects.png)
 
@@ -56,7 +56,7 @@ Comprehensive breakdown of consulting and engineering services spanning AI/Softw
 ---
 
 ### 6. Ventures
-Entrepreneurial initiatives, developer communities (GDGoC Passau), hackathons, and AI research ventures.
+Gray Angle LLC builds NFC business solutions. CodeWaft builds end-to-end websites and automates business workflows.
 
 ![Ventures Page](screenshots/ventures.png)
 
@@ -69,7 +69,7 @@ Entrepreneurial initiatives, developer communities (GDGoC Passau), hackathons, a
 - **Styling:** [Tailwind CSS 3](https://tailwindcss.com/) with custom design tokens and dark palette (`#0C0C0C`)
 - **Animations:** [Framer Motion](https://www.framer.com/motion/) for fluid page transitions, cards, and micro-interactions
 - **Icons:** [Lucide React](https://lucide.dev/)
-- **Routing:** [React Router 6](https://reactrouter.com/) with custom GitHub Pages SPA redirect fallback
+- **Routing:** [React Router 6](https://reactrouter.com/) with prerendered routes for GitHub Pages
 - **CI/CD:** [GitHub Actions](https://github.com/features/actions) for automated zero-downtime deployment
 
 ---
@@ -113,7 +113,13 @@ npm run preview
 The portfolio is continuously deployed to **GitHub Pages** using GitHub Actions:
 
 - On every push to the `main` branch, [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) triggers automatically.
-- It compiles the TypeScript code, bundles assets with Vite, sets up the SPA 404 fallback routing, and publishes the `dist/` directory to GitHub Pages.
+- The build compiles TypeScript, bundles assets with Vite, prerenders each route and a custom 404 page, and publishes `dist/` to GitHub Pages.
+
+### Search and social previews
+
+- Edit page titles, descriptions and the canonical site origin in [`src/seo.ts`](src/seo.ts). The production build generates `sitemap.xml` and `robots.txt` from that configuration.
+- Link to the trailing-slash URL for each section, such as `/ventures/`. Each route is published as a directory with its own `index.html`.
+- After deploying, submit `https://serhatkumas.github.io/sitemap.xml` in Google Search Console and inspect the homepage and Ventures URLs to check that Google can fetch and index them.
 
 ---
 
