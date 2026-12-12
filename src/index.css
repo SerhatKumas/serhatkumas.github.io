@@ -32,6 +32,11 @@ section {
   -webkit-text-fill-color: transparent;
 }
 
+.hero-title {
+  font-size: 12vw;
+  font-size: 13cqw;
+}
+
 /* ---- Hero layout ----
    Portrait: avatar centered in the stage, bottom bar below it.
    Landscape: avatar anchored to the bottom, bottom bar overlaid on the stage.

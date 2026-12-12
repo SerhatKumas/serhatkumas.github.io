@@ -11,9 +11,9 @@ export default function HeroSection() {
     <section id="home" className="hero-section relative flex flex-col" style={{ overflowX: 'clip' }}>
       <Navbar />
 
-      <div className="overflow-hidden">
+      <div className="shrink-0 overflow-hidden px-3 [container-type:inline-size]">
         <FadeIn immediate delay={0.15} y={40}>
-          <h1 className="hero-heading mt-6 w-full whitespace-nowrap text-center text-[12vw] font-black uppercase leading-none tracking-tight sm:mt-4 sm:text-[12.8vw] md:mt-4 md:text-[13.7vw] lg:mt-[max(2rem,2vw)] lg:text-[15vw]">
+          <h1 className="hero-heading hero-title mt-6 break-words text-center font-black uppercase leading-none tracking-tight sm:mt-4 lg:mt-[max(2rem,2vw)]">
             {profile.name}
           </h1>
         </FadeIn>
